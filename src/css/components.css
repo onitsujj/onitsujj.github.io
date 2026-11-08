@@ -301,6 +301,9 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius-sm);
+  /* the portrait's near-black backdrop melts into Obsidian; the same hairline
+     edge the gallery thumbs carry keeps its frame readable */
+  border: 1px solid var(--line);
 }
 .about__head {
   grid-column: 5 / span 8;
