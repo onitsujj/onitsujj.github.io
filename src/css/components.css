@@ -288,18 +288,33 @@
    ============================================================ */
 .about__grid {
   align-items: start;
+  row-gap: 0; /* .grid-12's gutter row gap would push the lead 40px off its headline */
+}
+/* the portrait holds the left column; head, body and stats stack beside it */
+.about__photo {
+  grid-column: 1 / span 4;
+  grid-row: 1 / span 3;
+  margin: 0;
+}
+.about__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
 }
 .about__head {
-  grid-column: 1 / span 5;
+  grid-column: 5 / span 8;
   grid-row: 1;
 }
 .about__body {
-  grid-column: 7 / span 6;
-  grid-row: 1;
-  /* drop the body so its lead aligns with the headline rather than the
-     "01 / About" kicker above it (kicker line + the head's space-4 gap) */
-  margin-top: calc(var(--fs-label) * 1.7 + var(--space-4));
+  grid-column: 5 / span 8;
+  grid-row: 2;
+  margin-top: var(--space-3);
 }
+/* cap the measure in em, not ch: Libre Franklin's wide "0" makes a ch cap
+   wider than the column, so it never applied */
+.about__body p { max-width: 34em; }
+.about__body .lead { max-width: 30em; }
 .about__h2 {
   font-size: var(--fs-h2);
 }
@@ -313,8 +328,8 @@
    body copy, so the left column is framed top and bottom instead of trailing
    off into empty space */
 .about__stats {
-  grid-column: 1 / span 5;
-  grid-row: 1;
+  grid-column: 1 / span 4;
+  grid-row: 1 / span 3;
   align-self: end;
   margin-top: 0;
 }
@@ -327,6 +342,9 @@
   padding-top: var(--space-4);
   border-top: 1px solid var(--line);
 }
+/* under the portrait the column is ~340px: keep the two stats side by side */
+.stats.about__stats { flex-wrap: nowrap; gap: var(--space-3); }
+.about__stats .stat { flex: 1; min-width: 0; }
 .stat__num {
   font-family: var(--font-display);
   font-weight: 700;
@@ -895,6 +913,7 @@ html:not(.js) .gallery__meter { visibility: hidden; }
     margin-top: 5px;
     filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.6));
   }
+  .about__photo { grid-column: 1 / span 12; grid-row: auto; margin-bottom: var(--space-3); }
   .about__head,
   .about__body { grid-column: 1 / span 12; grid-row: auto; }
   .about__body { margin-top: var(--space-4); }

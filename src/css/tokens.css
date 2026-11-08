@@ -51,7 +51,7 @@
   --space-7: 160px;
 
   --gutter: clamp(20px, 4vw, 40px);      /* same horizontal padding everywhere */
-  --section-y: clamp(96px, 12vh, 160px); /* same vertical rhythm everywhere */
+  --section-y: clamp(72px, 9vh, 120px);  /* same vertical rhythm everywhere */
   --maxw: 1180px;                        /* shared content column */
 
   /* ---- motion ---- */
