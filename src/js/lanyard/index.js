@@ -1,5 +1,6 @@
-import profileUrl from "../../assets/profile.jpg?url";
-import strapUrl from "../../assets/logo-band.png?url";
+// a 750x1000 copy of src/assets/profile.jpg: the card shows it ~350px tall
+import profileUrl from "../../assets/profile-badge.jpg?url";
+import strapUrl from "../../assets/logo-band-ink.png?url";
 import logoMarkUrl from "../../assets/logo-mark.png?url";
 import { LANYARD_MOUNT, HERO } from "../dom.js";
 
@@ -63,15 +64,15 @@ export function initLanyard({ onReady } = {}) {
           image: profileUrl,
           strapImage: strapUrl,
           backLogo: logoMarkUrl,
-          cardColor: "#1a1a1e",
+          cardColor: "#15130f",
           clipColor: "#8a8a82",
-          strapColor: "#1cbdd4",
+          strapColor: "#15130f",
           onReady: () => {
             if (hero) hero.classList.add("is-3d");
             onReady && onReady();
             resolve(true);
           },
-          // the badge does its intro turn first; only then reveal the drag hint
+          // the drag hint shows on is-3d (CSS); is-live marks the intro turn's end
           onSpinDone: () => {
             if (hero) hero.classList.add("is-live");
           },
