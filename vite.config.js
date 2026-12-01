@@ -1,3 +1,4 @@
+import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 
 // The app source lives in src/ so the live (legacy) root index.html stays
@@ -11,5 +12,12 @@ export default defineConfig({
     outDir: '../dist',
     emptyOutDir: true,
     target: 'es2020',
+    // 404.html is a second page: GitHub Pages serves it for any missing path
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'src/index.html'),
+        404: resolve(import.meta.dirname, 'src/404.html'),
+      },
+    },
   },
 })

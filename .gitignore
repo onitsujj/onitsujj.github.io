@@ -25,3 +25,6 @@ build/
 
 # Test results
 test-results/
+
+# Jury score evidence
+.jury/
