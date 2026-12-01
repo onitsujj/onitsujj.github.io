@@ -104,8 +104,9 @@ button { font: inherit; color: inherit; }
   transition: background-size var(--dur-base) var(--ease-out), color var(--dur-fast) linear;
 }
 /* the underline withdraws, then redraws from the left in signal */
-.link:hover { color: var(--signal); background-size: 0 1px; animation: underline-draw var(--dur-base) var(--ease-out) var(--dur-fast) forwards; }
-@keyframes underline-draw { from { background-size: 0 1px; } to { background-size: 100% 1px; } }
+.link:hover { color: var(--signal); background-size: 0 2px; animation: underline-draw var(--dur-base) var(--ease-out) var(--dur-fast) forwards; }
+/* it lands at 2px, so the settled hover reads as drawn, not only recoloured */
+@keyframes underline-draw { from { background-size: 0 2px; } to { background-size: 100% 2px; } }
 .link--paper:hover { color: var(--signal-on-ink); }
 
 .btn {
@@ -176,6 +177,7 @@ button { font: inherit; color: inherit; }
 /* the role line sits under the headline: who he is, before what he says */
 .cover__byline { margin-top: var(--s-5); font-size: var(--fs-body); line-height: 1.45; color: var(--ink-2); max-width: 30rem; }
 .cover__byline .link { color: var(--ink); }
+.cover__byline .link:hover { color: var(--signal); }
 .link--quiet { font-size: var(--fs-ui); }
 .cover__actions .link, .close__actions .link, .feature__text > .link, .entry__text .link, .talks__head .link { position: relative; }
 .cover__actions .link::before, .close__actions .link::before, .feature__text > .link::before, .entry__text .link::before, .talks__head .link::before { content: ""; position: absolute; inset: -12px -6px; }
