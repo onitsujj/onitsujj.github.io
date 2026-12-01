@@ -174,7 +174,7 @@ button { font: inherit; color: inherit; }
 .cover__lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-2); max-width: 34ch; margin-top: var(--s-5); text-wrap: pretty; }
 .cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5) var(--s-6); margin-top: var(--s-6); font-size: var(--fs-ui); }
 /* the role line sits under the headline: who he is, before what he says */
-.cover__byline { margin-top: var(--s-5); font-size: var(--fs-body); line-height: 1.45; color: var(--ink); max-width: 30rem; }
+.cover__byline { margin-top: var(--s-5); font-size: var(--fs-body); line-height: 1.45; color: var(--ink-2); max-width: 30rem; }
 .cover__byline .link { color: var(--ink); }
 .link--quiet { font-size: var(--fs-ui); }
 .cover__actions .link, .close__actions .link, .feature__text > .link, .entry__text .link, .talks__head .link { position: relative; }
@@ -278,7 +278,7 @@ button { font: inherit; color: inherit; }
 .titleblock__rev { min-width: 19ch; } /* fixed width: the REV text changes in place, the block never shifts */
 .titleblock__rev dd { color: var(--signal-press); }
 /* the revision triangle: outlined while the sheet is a draft, filled once issued */
-.rev-tri { display: inline-block; width: 10px; height: 9px; margin-right: 6px; vertical-align: -1px; overflow: visible; }
+.rev-tri { display: inline-block; width: 10px; height: 9px; margin-right: var(--s-2); vertical-align: -1px; overflow: visible; }
 .rev-tri path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .titleblock__rev.is-issued .rev-tri path { fill: currentColor; }
 
@@ -384,7 +384,8 @@ button { font: inherit; color: inherit; }
 .lightbox[open]::backdrop { background: rgba(21, 19, 15, 0.9); transition-duration: var(--dur-base); }
 @starting-style { .lightbox[open]::backdrop { background: rgba(21, 19, 15, 0); } }
 .stance :focus-visible, .principles :focus-visible, .close :focus-visible, .colophon :focus-visible, .lightbox :focus-visible { outline-color: var(--signal-on-ink); }
-.lightbox__img { max-height: 84vh; width: auto; border-radius: var(--radius-sm); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+/* tall enough to fill the screen, short enough that a centred photo never reaches under the masthead band */
+.lightbox__img { max-height: min(84vh, calc(100vh - 2 * var(--mast-h) - var(--s-5))); width: auto; border-radius: var(--radius-sm); opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
 .lightbox__img.is-loaded { opacity: 1; }
 .lightbox__img[hidden] { display: none; }
 .lightbox__error { padding: var(--s-6); max-width: 32ch; background: var(--ink); color: var(--on-ink); border-radius: var(--radius-sm); }
