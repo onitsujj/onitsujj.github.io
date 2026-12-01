@@ -1,4 +1,5 @@
-import profileUrl from "../../assets/profile.jpg?url";
+// a 750x1000 copy of src/assets/profile.jpg: the card shows it ~350px tall
+import profileUrl from "../../assets/profile-badge.jpg?url";
 import strapUrl from "../../assets/logo-band-ink.png?url";
 import logoMarkUrl from "../../assets/logo-mark.png?url";
 import { LANYARD_MOUNT, HERO } from "../dom.js";

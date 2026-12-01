@@ -6,7 +6,7 @@ colors:
   paper-2: "#e7e1d3"
   ink: "#15130f"
   ink-2: "#4a463e"
-  ink-3: "#6a655b"
+  ink-3: "#5c574d"
   rule: "rgba(21, 19, 15, 0.16)"
   rule-strong: "rgba(21, 19, 15, 0.42)"
   on-ink: "#efe9dc"
@@ -34,7 +34,7 @@ typography:
     lineHeight: 1.55
   label:
     fontFamily: "JetBrains Mono, ui-monospace, monospace"
-    fontSize: "11px"
+    fontSize: "12px"
     letterSpacing: "0.06em"
 rounded:
   sm: "2px"

@@ -1,12 +1,12 @@
 // Editorial × Spec — page wiring.
 // Motion: one cover entrance, then two authored moments, each in its own
-// section: the spec sheet resolving (About) and the word that grows (Approach).
+// section: the spec sheet resolving (About) and the word that grows (How I work).
 // Reduced motion and phones get the resolved, final states as stills.
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { SplitText } from "gsap/SplitText";
-import { SIGNATURE_EASE, ENTRANCE } from "./animations/motion-tokens.js";
+import { SIGNATURE_EASE, SCRUB_EASE, ENTRANCE } from "./animations/motion-tokens.js";
 import { canUse3D, initLanyard } from "./lanyard/index.js";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
@@ -116,7 +116,7 @@ function specScrub() {
   const stage = spec?.querySelector("[data-spec-stage]");
   if (!spec || !stage) return;
   const reqs = gsap.utils.toArray(spec.querySelectorAll("[data-req]"));
-  const ease = gsap.parseEase("power1.inOut");
+  const ease = gsap.parseEase(SCRUB_EASE);
   const apply = (raw) => {
     const p = ease(raw);
     spec.style.setProperty("--p", p.toFixed(4));
@@ -196,8 +196,10 @@ function stanceScrub(ctx) {
         scrub: 0.7,
         invalidateOnRefresh: true,
         onRefreshInit: () => (m = measure()),
+        // promote the word to its own layer only while it scrubs
+        onToggle: (self) => (word.style.willChange = self.isActive ? "transform" : ""),
       },
-      defaults: { ease: "power2.inOut" },
+      defaults: { ease: SCRUB_EASE },
     });
     tl.fromTo(word, { x: () => m.word.x, y: () => m.word.y, scale: () => m.word.scale }, { x: 0, y: 0, scale: 1, duration: 1 }, 0.12)
       .fromTo(them, { x: () => m.them.x, y: () => m.them.y }, { x: 0, y: 0, duration: 1 }, 0.12)
