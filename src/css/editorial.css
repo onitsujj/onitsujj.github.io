@@ -29,7 +29,7 @@
   --fs-display: clamp(40px, 5.4vw, 84px);
   --fs-h2: clamp(32px, 3.6vw, 56px);
   --fs-h3: clamp(24px, 2.2vw, 34px);
-  --fs-dek: clamp(24px, 2.1vw, 32px);
+  --fs-word: clamp(60px, 20vw, 320px); /* the grown word: "magnifies", "magnified." */
   --fs-lead: clamp(18px, 1.35vw, 20px);
   --fs-body: 17px;
   --fs-small: 14px;
@@ -171,10 +171,10 @@ button { font: inherit; color: inherit; }
   text-wrap: balance;
 }
 .cover__title em { font-style: italic; color: var(--signal); letter-spacing: -0.03em; white-space: nowrap; }
-.cover__dek { font-family: var(--serif); font-style: italic; font-size: var(--fs-dek); line-height: 1.15; margin-top: var(--s-6); color: var(--ink); }
-.cover__lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-2); max-width: 34ch; margin-top: var(--s-4); text-wrap: pretty; }
+.cover__lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--ink-2); max-width: 34ch; margin-top: var(--s-5); text-wrap: pretty; }
 .cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5) var(--s-6); margin-top: var(--s-6); font-size: var(--fs-ui); }
-.cover__byline { margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--rule); font-size: var(--fs-small); color: var(--ink-3); letter-spacing: 0.01em; max-width: 30rem; }
+/* the role line sits under the headline: who he is, before what he says */
+.cover__byline { margin-top: var(--s-5); font-size: var(--fs-body); line-height: 1.45; color: var(--ink); max-width: 30rem; }
 .cover__byline .link { color: var(--ink); }
 .link--quiet { font-size: var(--fs-ui); }
 .cover__actions .link, .close__actions .link, .feature__text > .link, .entry__text .link, .talks__head .link { position: relative; }
@@ -203,13 +203,11 @@ button { font: inherit; color: inherit; }
 .spec {
   position: relative;
   background-color: var(--paper-2);
-  /* the drawing sheet's own grid: 8px minor, 40px major */
+  /* the drawing sheet's own 40px grid */
   background-image:
     linear-gradient(rgba(21, 19, 15, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(21, 19, 15, 0.07) 1px, transparent 1px),
-    linear-gradient(rgba(21, 19, 15, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(21, 19, 15, 0.035) 1px, transparent 1px);
-  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+    linear-gradient(90deg, rgba(21, 19, 15, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
   --p: 1; /* resolve progress, 0 = sketch, 1 = issued; JS scrubs it */
 }
 .spec__stage { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--mast-h) + var(--s-5)) var(--s-7); }
@@ -235,7 +233,7 @@ button { font: inherit; color: inherit; }
 .req__vague { font-size: var(--fs-small); color: var(--ink-3); }
 .req__vague s {
   text-decoration: none;
-  background: linear-gradient(var(--signal), var(--signal)) 0 55% / calc(var(--t) * 100%) 1.5px no-repeat;
+  background: linear-gradient(var(--ink-3), var(--ink-3)) 0 55% / calc(var(--t) * 100%) 1.5px no-repeat;
 }
 .req__exact {
   font-size: var(--fs-body); color: var(--ink); line-height: 1.4; margin-top: 2px;
@@ -279,20 +277,24 @@ button { font: inherit; color: inherit; }
 .titleblock dd { color: var(--ink); margin-top: 2px; }
 .titleblock__rev { min-width: 19ch; } /* fixed width: the REV text changes in place, the block never shifts */
 .titleblock__rev dd { color: var(--signal-press); }
+/* the revision triangle: outlined while the sheet is a draft, filled once issued */
+.rev-tri { display: inline-block; width: 10px; height: 9px; margin-right: 6px; vertical-align: -1px; overflow: visible; }
+.rev-tri path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.titleblock__rev.is-issued .rev-tri path { fill: currentColor; }
 
 /* ---------- the stance ---------- */
 .stance { background: var(--ink); color: var(--on-ink); }
 .stance__stage { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: calc(var(--mast-h) + var(--s-6)) var(--s-8); }
 .stance__line { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; }
 .stance__first, .stance__it, .stance__them, .stance__ghost { font-size: var(--fs-display); line-height: 1.02; }
-.stance__first { display: block; }
+.stance__first { display: block; color: var(--on-ink-2); } /* the foil: the claim below carries the line */
 /* one line, one baseline, edge to edge: "It", the grown word, "them." */
 .stance__second { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: baseline; column-gap: 0.22em; margin-top: var(--s-5); font-size: var(--fs-display); }
 .stance__it, .stance__them { display: inline-block; }
 .stance__base { display: inline-block; width: 0; height: 0; } /* its top is the line's baseline */
 .stance__word {
   display: inline-block; font-style: italic; color: var(--signal-on-ink);
-  font-size: clamp(60px, 20vw, 320px); line-height: 0.9; letter-spacing: -0.035em;
+  font-size: var(--fs-word); line-height: 0.9; letter-spacing: -0.035em;
   padding-right: 0.06em; transform-origin: 0 0; /* will-change is set by JS only while scrubbing */
 }
 .stance__ghost {
@@ -303,8 +305,11 @@ button { font: inherit; color: inherit; }
 .stance__ghost [data-ghost-word] { font-style: italic; }
 
 /* ---------- principles ---------- */
-.principles { background: var(--ink); color: var(--on-ink); padding-block: var(--s-6) var(--s-10); }
-.principles__title { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h2); line-height: 1.04; letter-spacing: -0.012em; max-width: 14em; text-wrap: balance; }
+.principles { background: var(--ink); color: var(--on-ink); padding-block: var(--s-8) var(--s-10); }
+/* a full-measure hairline marks where the stance ends and the principles
+   begin (both are ink); drawn in the content box so it stays inside .wrap */
+.principles > .wrap { background: linear-gradient(var(--rule-ink), var(--rule-ink)) 0 0 / 100% 1px no-repeat content-box; }
+.principles__title { padding-top: var(--s-8); font-family: var(--serif); font-weight: 400; font-size: var(--fs-h2); line-height: 1.04; letter-spacing: -0.012em; max-width: 14em; text-wrap: balance; }
 .principles__list { margin-top: var(--s-8); border-top: 1px solid var(--rule-ink); }
 .principle__ref { font-family: var(--mono); font-size: var(--fs-label); color: var(--on-ink-2); }
 .principle { display: grid; grid-template-columns: 44px minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-3) var(--s-4); padding: var(--s-6) 0; border-bottom: 1px solid var(--rule-ink); align-items: baseline; }
@@ -349,11 +354,14 @@ button { font: inherit; color: inherit; }
 
 /* ---------- close ---------- */
 .close { background: var(--ink); color: var(--on-ink); }
-.close__inner { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: var(--s-10); }
-.close__title { font-family: var(--serif); font-weight: 400; font-size: var(--fs-cover); line-height: 0.92; letter-spacing: -0.022em; max-width: 9em; }
-.close__title em { color: var(--signal-on-ink); }
-.close__lead { margin-top: var(--s-6); color: var(--on-ink-2); font-size: var(--fs-lead); max-width: 40ch; }
+/* the ending answers the stance: "magnified." at the grown word's size */
+.close__inner { padding-block: var(--s-10) var(--s-9); }
+.close__title { font-family: var(--serif); font-weight: 400; line-height: 0.92; letter-spacing: -0.022em; }
+.close__lead-in { display: block; font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.015em; }
+.close__word { display: block; font-style: italic; color: var(--signal-on-ink); font-size: var(--fs-word); line-height: 0.9; letter-spacing: -0.035em; padding-right: 0.06em; margin-top: var(--s-2); }
+.close__lead { margin-top: var(--s-7); color: var(--on-ink-2); font-size: var(--fs-lead); max-width: 40ch; }
 .close__actions { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5) var(--s-6); font-size: var(--fs-ui); }
+.close__actions .btn { min-height: 60px; padding: 0 var(--s-6); font-size: var(--fs-lead); }
 
 /* ---------- colophon (the sheet's title block) ---------- */
 .colophon { background: var(--ink); color: var(--on-ink); padding-bottom: var(--s-6); }
@@ -404,8 +412,17 @@ button { font: inherit; color: inherit; }
   .spec__lead { margin-top: var(--s-4); }
 }
 @media (max-width: 1080px) {
-  .spec__grid { gap: var(--s-7); }
+  .spec__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-7); }
   .principle { gap: var(--s-3) var(--s-7); }
+}
+/* up to 900px the sheet stacks (copy, then drawing) and shows its issued
+   state as a still, as on phones (main.js runs the scrub from 901px) */
+@media (max-width: 900px) {
+  .spec__grid { grid-template-columns: 1fr; }
+  .drawing { max-width: 300px; justify-self: start; }
+  .titleblock { position: static; margin-top: var(--s-6); grid-template-columns: repeat(2, 1fr); border-right: 1px solid var(--rule); }
+  .titleblock > div { border-bottom: 1px solid var(--rule); }
+  .sheet::before, .sheet__zones { display: none; }
 }
 @media (max-width: 640px) {
   .mast__links { display: none; }
@@ -426,11 +443,6 @@ button { font: inherit; color: inherit; }
   .cover__strap { height: var(--s-6); }
   .cover__text { max-width: none; }
   .cover__hint { display: none; }
-  .spec__grid { grid-template-columns: 1fr; }
-  .drawing { max-width: 300px; justify-self: start; }
-  .titleblock { position: static; margin-top: var(--s-6); grid-template-columns: repeat(2, 1fr); border-right: 1px solid var(--rule); }
-  .titleblock > div { border-bottom: 1px solid var(--rule); }
-  .sheet::before, .sheet__zones { display: none; }
   .principle { grid-template-columns: 32px 1fr; }
   .principle__body { grid-column: 2; padding-left: 0; }
   .stance__stage { min-height: auto; padding-block: var(--s-10) var(--s-9); }
@@ -443,7 +455,7 @@ button { font: inherit; color: inherit; }
   .colophon__block > div:nth-child(3) { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 520px) {
-  .stance__word { font-size: 17vw; }
+  .stance__word, .close__word { font-size: 17vw; }
   .stance__second { column-gap: 0.18em; }
   .cover__actions .btn, .close__actions .btn { width: 100%; justify-content: center; }
 }

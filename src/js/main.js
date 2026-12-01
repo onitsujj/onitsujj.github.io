@@ -35,9 +35,10 @@ mm.add(
   {
     motion: "(prefers-reduced-motion: no-preference)",
     desktop: "(min-width: 721px)",
+    wide: "(min-width: 901px)", // the sheet only pins where its two columns fit
   },
   (ctx) => {
-    const { motion, desktop } = ctx.conditions;
+    const { motion, desktop, wide } = ctx.conditions;
     if (!motion) {
       showAll();
       resolveCoverShown();
@@ -64,12 +65,9 @@ mm.add(
     document.addEventListener("click", onAnchor);
 
     coverEntrance();
-    if (desktop) {
-      specScrub();
-      stanceScrub(ctx);
-    } else {
-      showSpecResolved();
-    }
+    if (wide) specScrub();
+    else showSpecResolved();
+    if (desktop) stanceScrub(ctx);
 
     return () => {
       document.removeEventListener("click", onAnchor);
@@ -145,6 +143,7 @@ function setRev(spec, p) {
   if (rev.textContent !== r) {
     rev.textContent = r;
     note.textContent = n;
+    rev.closest(".titleblock__rev")?.classList.toggle("is-issued", r === "C");
   }
 }
 
