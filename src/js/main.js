@@ -30,12 +30,28 @@ initMast();
 // (Declared before mm.add, which calls coverEntrance synchronously.)
 let coverEntered = false;
 
+// Layout breakpoints the motion depends on. CSS media queries cannot read
+// variables, so editorial.css repeats them; each matching @media block there
+// names this table. Keep the two in step.
+//   desktop: the stance pins (CSS phone layout is max-width: 720px)
+//   wide:    the sheet pins where its two columns fit (CSS stacks it at max-width: 900px)
+const BREAKPOINTS = { desktop: "(min-width: 721px)", wide: "(min-width: 901px)" };
+
+// The sheet's revisions, in order: each holds until its progress mark.
+// (Declared before mm.add, which reaches setRev synchronously.)
+const REVISIONS = [
+  { until: 0.3, rev: "A", note: "Sketched", issued: false },
+  { until: 0.92, rev: "B", note: "Dimensioned", issued: false },
+  { until: Infinity, rev: "C", note: "Issued", issued: true },
+];
+
+
 const mm = gsap.matchMedia();
 mm.add(
   {
     motion: "(prefers-reduced-motion: no-preference)",
-    desktop: "(min-width: 721px)",
-    wide: "(min-width: 901px)", // the sheet only pins where its two columns fit
+    desktop: BREAKPOINTS.desktop,
+    wide: BREAKPOINTS.wide,
   },
   (ctx) => {
     const { motion, desktop, wide } = ctx.conditions;
@@ -139,11 +155,11 @@ function setRev(spec, p) {
   const rev = spec.querySelector("[data-rev]");
   const note = spec.querySelector("[data-rev-note]");
   if (!rev || !note) return;
-  const [r, n] = p < 0.3 ? ["A", "Sketched"] : p < 0.92 ? ["B", "Dimensioned"] : ["C", "Issued"];
-  if (rev.textContent !== r) {
-    rev.textContent = r;
-    note.textContent = n;
-    rev.closest(".titleblock__rev")?.classList.toggle("is-issued", r === "C");
+  const current = REVISIONS.find((r) => p < r.until);
+  if (rev.textContent !== current.rev) {
+    rev.textContent = current.rev;
+    note.textContent = current.note;
+    spec.dataset.issued = current.issued; // CSS fills the revision triangle
   }
 }
 
@@ -212,7 +228,14 @@ function initMast() {
   const mast = document.querySelector("[data-mast]");
   if (!mast) return;
   const darks = [...document.querySelectorAll(".stance, .principles, .close, .colophon")];
+  const content = document.querySelector("#smooth-content");
+  // runs on the GSAP tick so it follows the smoothed (not native) scroll, but
+  // only measures when the scroll, the smoothing transform or the size moved
+  let last = "";
   const probe = () => {
+    const key = `${window.scrollY}|${content?.style.transform}|${window.innerWidth}x${window.innerHeight}`;
+    if (key === last) return;
+    last = key;
     const y = mast.offsetHeight / 2;
     const over = darks.some((d) => {
       const r = d.getBoundingClientRect();

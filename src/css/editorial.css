@@ -280,7 +280,7 @@ button { font: inherit; color: inherit; }
 /* the revision triangle: outlined while the sheet is a draft, filled once issued */
 .rev-tri { display: inline-block; width: 10px; height: 9px; margin-right: var(--s-2); vertical-align: -1px; overflow: visible; }
 .rev-tri path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.titleblock__rev.is-issued .rev-tri path { fill: currentColor; }
+[data-spec][data-issued="true"] .rev-tri path { fill: currentColor; }
 
 /* ---------- the stance ---------- */
 .stance { background: var(--ink); color: var(--on-ink); }
@@ -292,11 +292,12 @@ button { font: inherit; color: inherit; }
 .stance__second { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: baseline; column-gap: 0.22em; margin-top: var(--s-5); font-size: var(--fs-display); }
 .stance__it, .stance__them { display: inline-block; }
 .stance__base { display: inline-block; width: 0; height: 0; } /* its top is the line's baseline */
-.stance__word {
-  display: inline-block; font-style: italic; color: var(--signal-on-ink);
-  font-size: var(--fs-word); line-height: 0.9; letter-spacing: -0.035em;
-  padding-right: 0.06em; transform-origin: 0 0; /* will-change is set by JS only while scrubbing */
+/* the grown word: "magnifies" in the stance, "magnified." in the close */
+.grown-word {
+  font-style: italic; color: var(--signal-on-ink);
+  font-size: var(--fs-word); line-height: 0.9; letter-spacing: -0.035em; padding-right: 0.06em;
 }
+.stance__word { display: inline-block; transform-origin: 0 0; } /* will-change is set by JS only while scrubbing */
 .stance__ghost {
   position: absolute; visibility: hidden; pointer-events: none;
   font-family: var(--serif); letter-spacing: -0.015em; white-space: nowrap;
@@ -358,7 +359,7 @@ button { font: inherit; color: inherit; }
 .close__inner { padding-block: var(--s-10) var(--s-9); }
 .close__title { font-family: var(--serif); font-weight: 400; line-height: 0.92; letter-spacing: -0.022em; }
 .close__lead-in { display: block; font-size: var(--fs-display); line-height: 1.02; letter-spacing: -0.015em; }
-.close__word { display: block; font-style: italic; color: var(--signal-on-ink); font-size: var(--fs-word); line-height: 0.9; letter-spacing: -0.035em; padding-right: 0.06em; margin-top: var(--s-2); }
+.close__word { display: block; margin-top: var(--s-2); }
 .close__lead { margin-top: var(--s-7); color: var(--on-ink-2); font-size: var(--fs-lead); max-width: 40ch; }
 .close__actions { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-5) var(--s-6); font-size: var(--fs-ui); }
 .close__actions .btn { min-height: 60px; padding: 0 var(--s-6); font-size: var(--fs-lead); }
@@ -420,7 +421,7 @@ button { font: inherit; color: inherit; }
   .principle { gap: var(--s-3) var(--s-7); }
 }
 /* up to 900px the sheet stacks (copy, then drawing) and shows its issued
-   state as a still, as on phones (main.js runs the scrub from 901px) */
+   state as a still, as on phones (main.js BREAKPOINTS.wide runs the scrub from 901px) */
 @media (max-width: 900px) {
   .spec__grid { grid-template-columns: 1fr; }
   .drawing { max-width: 300px; justify-self: start; }
@@ -440,6 +441,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 360px) {
   .mast__follow-where { display: none; }
 }
+/* phone layout; main.js BREAKPOINTS.desktop pins the stance from 721px */
 @media (max-width: 720px) {
   .cover { align-items: flex-start; }
   .cover__inner { display: flex; flex-direction: column; padding-top: calc(var(--mast-h) + var(--s-5)); }
@@ -459,7 +461,7 @@ button { font: inherit; color: inherit; }
   .colophon__block > div:nth-child(3) { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 520px) {
-  .stance__word, .close__word { font-size: 17vw; }
+  .grown-word { font-size: 17vw; }
   .stance__second { column-gap: 0.18em; }
   .cover__actions .btn, .close__actions .btn { width: 100%; justify-content: center; }
 }
