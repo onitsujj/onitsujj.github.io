@@ -400,6 +400,12 @@ button { font: inherit; color: inherit; }
 
 /* ---------- tablet + phone ---------- */
 @media (max-width: 1200px) {
+/* ---------- 404 ---------- */
+.lost { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--mast-h) + var(--s-6)) var(--s-8); }
+.lost__ref { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.lost__title { margin-top: var(--s-4); font-family: var(--serif); font-weight: 400; font-size: var(--fs-display); line-height: 0.95; letter-spacing: -0.02em; max-width: 14ch; text-wrap: balance; }
+.lost__back { display: inline-block; margin-top: var(--s-6); font-size: var(--fs-ui); }
+
   #lanyard-mount { width: 145%; }
   .cover__byline { max-width: 22rem; }
 }
