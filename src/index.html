@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="theme-color" content="#f1ede4" />
     <meta name="google-site-verification" content="MLWNC5ci7z51Gi9qTNDWuBbjC99OHo7pLv9osi43ghE" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
 
@@ -65,328 +65,248 @@
 
   <body>
     <a class="skip-link" href="#about">Skip to content</a>
-    <div class="progress-bar" aria-hidden="true"></div>
 
-    <!-- ===================== NAV ===================== -->
-    <header class="nav">
-      <div class="nav__inner">
-        <a class="nav__brand" href="#top" aria-label="Jose Gayondato, home">
-          <span class="brand-mark" aria-hidden="true">JG</span>
-          <span class="brand-name">Jose&nbsp;Gayondato</span>
-        </a>
-
-        <div class="nav__right">
-          <button
-            class="nav__toggle"
-            aria-label="Menu"
-            aria-expanded="false"
-            aria-controls="nav-links"
-          >
-            <span></span><span></span><span></span>
-          </button>
-
-          <nav class="nav__links" id="nav-links" aria-label="Sections">
-            <a class="nav__link" href="#about">About</a>
-            <a class="nav__link" href="#approach">Approach</a>
-            <a class="nav__link" href="#talks">Talks</a>
-            <a class="nav__link" href="#connect">Connect</a>
-          </nav>
-
-          <!-- the one ask, straight to LinkedIn; outside the drawer so it stays
-               in the bar on mobile. On narrow bars only "Follow" shows; the
-               full label stays in the accessible name. -->
-          <a
-            class="nav__follow btn btn--primary"
-            aria-label="Follow on LinkedIn"
-            href="https://www.linkedin.com/in/jose-j-g-17100774/"
-            target="_blank"
-            rel="noopener"
-            >Follow<span class="nav__follow-where"> on LinkedIn</span></a
-          >
-        </div>
+    <header class="mast" data-mast>
+      <div class="mast__inner wrap">
+        <a class="mast__name" href="#top">Jose Gayondato</a>
+        <nav class="mast__links" aria-label="Sections">
+          <a class="link" href="#about">About</a>
+          <a class="link" href="#approach">Approach</a>
+          <a class="link" href="#talks">Talks</a>
+          <a class="link" href="#connect">Connect</a>
+        </nav>
+        <a class="btn btn--ink mast__follow" href="https://www.linkedin.com/in/jose-j-g-17100774/" target="_blank" rel="noopener" aria-label="Follow on LinkedIn"><span class="btn__label">Follow<span class="mast__follow-where"> on LinkedIn</span></span></a>
       </div>
     </header>
 
-    <!-- right-edge section index -->
-    <nav class="section-index" aria-label="Section index">
-      <a href="#about"><span class="section-index__label">About</span><span class="section-index__tick" aria-hidden="true"></span></a>
-      <a href="#approach"><span class="section-index__label">Approach</span><span class="section-index__tick" aria-hidden="true"></span></a>
-      <a href="#talks"><span class="section-index__label">Talks</span><span class="section-index__tick" aria-hidden="true"></span></a>
-      <a href="#connect"><span class="section-index__label">Connect</span><span class="section-index__tick" aria-hidden="true"></span></a>
-    </nav>
-
-    <!-- ScrollSmoother wraps the scrollable content; the fixed nav, progress
-         bar and section index above stay OUTSIDE so they don't get transformed -->
     <div id="smooth-wrapper">
       <div id="smooth-content">
-    <main id="top">
-      <!-- ===================== HERO ===================== -->
-      <section class="hero" id="hero" aria-label="Intro">
-        <!-- full-bleed draggable stage: the whole hero is the lanyard canvas -->
-        <div id="lanyard-mount" aria-hidden="true"></div>
+        <main id="top">
+          <!-- ============ COVER ============ -->
+          <section class="hero cover" id="cover" aria-labelledby="cover-h">
+            <!-- the live 3D press pass hangs across the cover (desktop + WebGL) -->
+            <div id="lanyard-mount" aria-hidden="true"></div>
 
-        <div class="hero__inner container">
-          <!-- static badge: crawlers, no-JS, Brave, mobile see this. On mobile
-               it leads the hero; on desktop it hangs right (the live 3D badge
-               replaces it when WebGL is available). -->
-          <figure class="badge hero__static-badge" data-reveal-badge>
-            <span class="badge__strap" aria-hidden="true"></span>
-            <span class="badge__clip" aria-hidden="true"></span>
-            <img
-              class="badge__card"
-              src="/assets/card-badge.webp"
-              width="232"
-              height="324"
-              alt="Jose Gayondato, AI Adoption Lead"
-            />
-          </figure>
+            <div class="cover__inner wrap">
+              <figure class="cover__pass hero__static-badge" aria-hidden="true">
+                <span class="cover__strap"></span>
+                <img src="/assets/card-badge.webp" width="232" height="324" alt="" />
+              </figure>
 
-          <div class="hero__text">
-            <p class="eyebrow hero__eyebrow" data-reveal>
-              <span
-                >AI Adoption Lead @
-                <a href="https://www.mandrill.com.my/" target="_blank" rel="noopener"
-                  >Mandrill Tech</a
-                ></span
-              >
-            </p>
-            <h1 class="hero__title" data-reveal-lines>
-              I help teams build<br />
-              <span class="accent">with AI</span>, not around it.
-            </h1>
-            <p class="hero__sub" data-reveal>Your experts, magnified.</p>
-            <p class="lead hero__lead" data-reveal>
-              I'm Jose. Ten years building enterprise systems taught me how good
-              software actually ships. That's the groundwork for steering AI well.
-            </p>
-            <div class="hero__actions" data-reveal>
-              <a class="btn btn--primary" href="https://www.linkedin.com/in/jose-j-g-17100774/" target="_blank" rel="noopener">
-                Follow on LinkedIn <span class="btn__arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="btn btn--ghost" href="#approach">See my approach</a>
-            </div>
-          </div>
-        </div>
-
-        <span class="drag-hint" aria-hidden="true">↕ Drag the badge</span>
-        <span class="scroll-cue" aria-hidden="true">
-          <span class="scroll-cue__line"></span> Scroll
-        </span>
-      </section>
-
-      <!-- ===================== ABOUT ===================== -->
-      <section class="section about" id="about" aria-labelledby="about-h">
-        <div class="about__grid grid-12 container">
-          <figure class="about__photo" data-reveal>
-            <img src="./assets/profile.jpg" width="1500" height="2000" alt="Portrait of Jose Gayondato" loading="lazy" decoding="async" />
-          </figure>
-          <div class="about__head">
-            <p class="section-head" data-reveal>
-              <span class="section-label">About</span>
-            </p>
-            <h2 class="about__h2" id="about-h" data-reveal>
-              I'm the person you put on the requirement nobody can pin down.
-            </h2>
-          </div>
-          <div class="about__body">
-            <p class="lead" data-reveal>
-              Most of my work starts where the spec runs out. It's the requirement everyone
-              agrees matters and no one can quite describe.
-            </p>
-            <p data-reveal>
-              For ten years I built enterprise systems: Java platforms, data integrations,
-              the unglamorous plumbing that has to be right. For the last five I led the teams
-              that build them. That decade isn't the headline anymore, but it's the foundation
-              underneath everything I do now: I know the shape of what needs building, so I can
-              tell when AI is right, and when it's confidently wrong.
-            </p>
-            <p data-reveal>
-              What I care about is judgment: choosing the technology a problem actually needs,
-              not the one that's familiar. That's also why AI adoption is the work I lead now.
-              Used well, it changes how a team designs, reviews, and decides. Used carelessly,
-              it just adds noise. I help teams tell the difference.
-            </p>
-          </div>
-
-          <div class="stats about__stats" data-reveal>
-            <div class="stat">
-              <div class="stat__num" data-count="10">10</div>
-              <div class="stat__bar" aria-hidden="true"></div>
-              <div class="stat__label">Years building enterprise systems</div>
-            </div>
-            <div class="stat">
-              <div class="stat__num" data-count="5">5</div>
-              <div class="stat__bar" aria-hidden="true"></div>
-              <div class="stat__label">Years leading teams to delivery</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== APPROACH (POV): pinned keynote scene ===================== -->
-      <section class="section approach" id="approach" aria-labelledby="approach-h">
-        <div class="approach__stage">
-          <p class="section-head approach__tag">
-            <span class="section-label">Approach</span>
-          </p>
-
-          <div class="approach__thesis">
-            <h2 class="approach__h2" id="approach-h">
-              <span class="ln">AI doesn't replace your experts.</span>
-              <span class="ln">It <em>magnifies</em> them.</span>
-            </h2>
-            <p class="approach__lead">
-              <span class="ln">Adoption is teaching a team to steer it, not fear it.</span>
-            </p>
-          </div>
-
-          <div class="approach__rail" role="group" aria-label="What I believe about adopting AI">
-            <div class="approach__track">
-              <article class="belief">
-                <p class="belief__text">
-                  <b>Magnify, don't replace.</b> AI is a multiplier for people who know their
-                  domain. The expert, not the tool, judges if the output is right.
+              <div class="cover__text">
+                <h1 class="cover__title" id="cover-h" data-enter-lines>
+                  I help teams<br /> build <em>with AI</em>,<br /> not around it.
+                </h1>
+                <p class="cover__dek" data-enter>Your experts, magnified.</p>
+                <p class="cover__lead" data-enter>
+                  I'm Jose. Ten years building enterprise systems taught me how good software
+                  actually ships. That's the groundwork for steering AI well.
                 </p>
-              </article>
-              <article class="belief">
-                <p class="belief__text">
-                  <b>Meet people where they are.</b> Keep coding by hand if you like. We still
-                  use AI for the docs, the gaps we overlooked, the brainstorm before the build.
-                </p>
-              </article>
-              <article class="belief">
-                <p class="belief__text">
-                  <b>Experience is the steering wheel.</b> Small tasks, clear intent, challenge
-                  its reasoning. That's what keeps AI from hallucinating into your codebase.
-                </p>
-              </article>
-              <article class="belief belief--note">
-                <p class="belief__text">
-                  AI is only as good as the context it's given. Point it at a messy,
-                  undocumented codebase and it struggles like anyone would. Knowing that limit
-                  is part of using it well.
-                </p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== TALKS ===================== -->
-      <section class="section talks" id="talks" aria-labelledby="talks-h">
-        <div class="grid-12 container">
-          <div class="list-head">
-            <p class="section-head" data-reveal>
-              <span class="section-label">Talks</span>
-            </p>
-            <h2 id="talks-h" data-reveal>Talks &amp; sessions</h2>
-            <p class="lead" data-reveal>
-              Talks and webinars on shipping software well, and adopting AI with discipline.
-            </p>
-            <a class="list-head__invite" href="mailto:jose.gayondato@mandrill.com.my?subject=Speaking%20invite" data-reveal
-              >Invite me to run one <span class="btn__arrow" aria-hidden="true">→</span></a
-            >
-          </div>
-
-          <div class="card-list">
-            <article class="row-card" data-reveal>
-              <div class="row-card__meta">Webinar</div>
-              <div>
-                <h3 class="row-card__title">How Finance Teams Build Management Dashboards in Minutes Using AI</h3>
-                <p class="row-card__desc">
-                  A session I ran for finance &amp; operations teams on using Claude to
-                  automate reporting, KPI tracking, and management dashboards without writing code.
-                </p>
-              </div>
-              <div class="row-card__rail">
-                <span class="row-card__meta">2026</span>
-              </div>
-            </article>
-            <article class="row-card" data-reveal>
-              <div class="row-card__meta">Industry talk</div>
-              <div>
-                <h3 class="row-card__title">Building AI-Driven Applications</h3>
-                <p class="row-card__desc">
-                  Industry session at Swinburne Week 5.0, INTI Subang. On adopting AI with
-                  discipline: fundamentals, ethics, and continuous learning, alongside Esther Chow.
-                </p>
-              </div>
-              <div class="row-card__rail">
-                <span class="row-card__meta">2026</span>
-                <a class="row-card__link" href="https://www.linkedin.com/feed/update/urn:li:activity:7452552409576542208/" target="_blank" rel="noopener">Recap →</a>
-              </div>
-              <div class="row-card__gallery" role="group" aria-label="Photos from the Swinburne Week 5.0 session">
-                <div class="gallery__track">
-                <button type="button" class="gallery__thumb gallery__thumb--large" data-lightbox aria-label="Enlarge photo: packed auditorium with the Swinburne Week 5.0 title screen">
-                  <img src="/assets/talk-swinburne-audience.webp" srcset="/assets/talk-swinburne-audience-thumb.webp 360w, /assets/talk-swinburne-audience.webp 800w" sizes="(max-width: 600px) 320px, 530px" width="800" height="411" loading="lazy" decoding="async" alt="Packed auditorium with the Swinburne Week 5.0 title screen" />
-                </button>
-                <button type="button" class="gallery__thumb" data-lightbox aria-label="Enlarge photo: Jose presenting on stage">
-                  <img src="/assets/talk-swinburne-stage.webp" srcset="/assets/talk-swinburne-stage-thumb.webp 360w, /assets/talk-swinburne-stage.webp 1080w" sizes="(max-width: 600px) 45vw, 160px" width="1080" height="810" loading="lazy" decoding="async" alt="Jose presenting on stage at INTI Subang, the 'Writing Code → Orchestrating AI' slide on screen" />
-                </button>
-                <button type="button" class="gallery__thumb" data-lightbox aria-label="Enlarge photo: wide view of the full audience">
-                  <img src="/assets/talk-swinburne-hall.webp" srcset="/assets/talk-swinburne-hall-thumb.webp 360w, /assets/talk-swinburne-hall.webp 1080w" sizes="(max-width: 600px) 45vw, 160px" width="1080" height="810" loading="lazy" decoding="async" alt="Wide view of the full audience during the session" />
-                </button>
-                <button type="button" class="gallery__thumb" data-lightbox aria-label="Enlarge photo: speakers and organisers on stage">
-                  <img src="/assets/talk-swinburne-speakers.webp" srcset="/assets/talk-swinburne-speakers-thumb.webp 360w, /assets/talk-swinburne-speakers.webp 800w" sizes="(max-width: 600px) 45vw, 160px" width="800" height="433" loading="lazy" decoding="async" alt="Speakers and organisers on stage with Mandrill Tech bags" />
-                </button>
-                <button type="button" class="gallery__thumb" data-lightbox aria-label="Enlarge photo: audience watching the mistakes slide">
-                  <img src="/assets/talk-swinburne-mistakes.webp" srcset="/assets/talk-swinburne-mistakes-thumb.webp 360w, /assets/talk-swinburne-mistakes.webp 800w" sizes="(max-width: 600px) 45vw, 160px" width="800" height="450" loading="lazy" decoding="async" alt="Audience watching the 'Don'ts: mistakes we've seen' slide" />
-                </button>
-                <button type="button" class="gallery__thumb gallery__thumb--large" data-lightbox aria-label="Enlarge photo: collage of the session">
-                  <img src="/assets/talk-swinburne-collage.webp" srcset="/assets/talk-swinburne-collage-thumb.webp 360w, /assets/talk-swinburne-collage.webp 800w" sizes="(max-width: 600px) 290px, 480px" width="800" height="450" loading="lazy" decoding="async" alt="Collage of the group photo, the talk, and the seated crowd" />
-                </button>
+                <div class="cover__actions" data-enter>
+                  <a class="btn btn--signal" href="https://www.linkedin.com/in/jose-j-g-17100774/" target="_blank" rel="noopener"><span class="btn__label">Follow on LinkedIn</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+                  <a class="link link--quiet" href="#about">Read the spec</a>
                 </div>
+                <p class="cover__byline" data-enter>
+                  AI Adoption Lead @ <a class="link" href="https://www.mandrill.com.my/" target="_blank" rel="noopener">Mandrill Tech</a><br />
+                  Speaker, Swinburne Week 5.0 · 2026
+                </p>
               </div>
-              <div class="gallery__cue" aria-hidden="true">
-                <span>6 photos</span>
-                <span class="gallery__meter"><span class="gallery__meter-fill"></span></span>
-                <span class="gallery__verb">Scroll →</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== CONNECT ===================== -->
-      <section class="section connect" id="connect" aria-labelledby="connect-h">
-        <div class="grid-12 container">
-          <div class="connect__inner">
-            <!-- the badge returns for the close, so the page ends on the same
-                 person it opened with; decorative, the hero carries its alt -->
-            <figure class="badge connect__badge" aria-hidden="true" data-reveal-close>
-              <span class="badge__strap"></span>
-              <span class="badge__clip"></span>
-              <img class="badge__card" src="/assets/card-badge.webp" width="232" height="324" alt="" loading="lazy" decoding="async" />
-            </figure>
-            <h2 class="connect__h2" id="connect-h" data-reveal-close>
-              Your experts, <span class="accent">magnified</span>.
-            </h2>
-            <p class="lead connect__lead" data-reveal-close>
-              I post what I learn leading AI adoption: what works, and where it goes
-              confidently wrong.
-            </p>
-            <div class="connect__actions" data-reveal-close>
-              <a class="btn btn--primary" href="https://www.linkedin.com/in/jose-j-g-17100774/" target="_blank" rel="noopener">
-                Follow on LinkedIn <span class="btn__arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="btn btn--ghost" href="https://github.com/onitsujj" target="_blank" rel="noopener">GitHub</a>
-              <a class="btn btn--ghost" href="mailto:jose.gayondato@mandrill.com.my">Email</a>
             </div>
-          </div>
-        </div>
-      </section>
-    </main>
 
-    <!-- ===================== FOOTER ===================== -->
-    <footer class="footer">
-      <div class="footer__inner">
-        <span>© 2026 Jose Gayondato</span>
-        <a class="nav__link" href="#top">Back to top ↑</a>
-      </div>
-    </footer>
+            <p class="cover__hint" aria-hidden="true">Drag the pass</p>
+          </section>
+
+          <!-- ============ THE SPEC (About) ============ -->
+          <section class="spec" id="about" aria-labelledby="about-h" data-spec>
+            <div class="spec__stage" data-spec-stage>
+              <div class="sheet wrap">
+                <div class="sheet__zones sheet__zones--x" aria-hidden="true">
+                  <span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span>
+                </div>
+                <div class="sheet__zones sheet__zones--y" aria-hidden="true">
+                  <span>1</span><span>2</span><span>3</span><span>4</span>
+                </div>
+
+                <div class="spec__grid">
+                  <div class="spec__copy">
+                    <h2 class="spec__title" id="about-h">I'm the person you put on the requirement nobody can pin down.</h2>
+                    <p class="spec__lead">
+                      Most of my work starts where the spec runs out: the requirement everyone
+                      agrees matters and no one can quite describe. Here is mine, pinned down.
+                    </p>
+
+                    <ol class="reqs" aria-label="The requirement, pinned down">
+                      <li class="req" data-req>
+                        <span class="req__ref" aria-hidden="true">R1</span>
+                        <span class="req__vague"><s>Someone with a lot of experience</s></span>
+                        <span class="req__exact">Ten years building enterprise systems: Java platforms, data integrations.</span>
+                      </li>
+                      <li class="req" data-req>
+                        <span class="req__ref" aria-hidden="true">R2</span>
+                        <span class="req__vague"><s>Has led people before</s></span>
+                        <span class="req__exact">Five years leading the teams that build them, through to delivery.</span>
+                      </li>
+                      <li class="req" data-req>
+                        <span class="req__ref" aria-hidden="true">R3</span>
+                        <span class="req__vague"><s>Knows AI, roughly</s></span>
+                        <span class="req__exact">Leads AI adoption at Mandrill Tech, and can tell when AI is confidently wrong.</span>
+                      </li>
+                      <li class="req" data-req>
+                        <span class="req__ref" aria-hidden="true">R4</span>
+                        <span class="req__vague"><s>Good judgment, mostly</s></span>
+                        <span class="req__exact">Picks the technology a problem actually needs, not the one that's familiar.</span>
+                      </li>
+                    </ol>
+                  </div>
+
+                  <figure class="drawing" aria-hidden="true">
+                    <div class="drawing__frame">
+                      <img class="drawing__photo" src="/assets/profile-portrait.jpg" width="900" height="1200" alt="" />
+                      <svg class="drawing__sketch" viewBox="0 0 300 400" preserveAspectRatio="none">
+                        <path d="M6 9 L293 4 L296 392 L3 396 Z" />
+                        <path d="M2 14 L297 10 M8 3 L4 398" />
+                        <path d="M112 118 C 120 70, 190 70, 196 120 C 200 170, 170 205, 152 205 C 128 205, 106 170, 112 118 Z" />
+                        <path d="M70 330 C 90 250, 220 250, 236 330" />
+                      </svg>
+                      <span class="drawing__q drawing__q--a">?</span>
+                      <span class="drawing__q drawing__q--b">?</span>
+                    </div>
+                    <svg class="drawing__dims" viewBox="0 0 400 520" preserveAspectRatio="none">
+                      <path class="dim" d="M50 488 L350 488 M50 478 L50 498 M350 478 L350 498" />
+                      <path class="dim" d="M372 60 L372 460 M362 60 L382 60 M362 460 L382 460" />
+                      <path class="dim dim--leader" d="M208 168 L120 30 L40 30" />
+                    </svg>
+                    <span class="drawing__label drawing__label--x">10 years · enterprise systems</span>
+                    <span class="drawing__label drawing__label--y">5 years · leading delivery</span>
+                    <span class="drawing__label drawing__label--leader">Judgment: set by the expert</span>
+                  </figure>
+                </div>
+
+                <dl class="titleblock" aria-label="Sheet details">
+                  <div><dt>Drawn by</dt><dd>J. Gayondato</dd></div>
+                  <div><dt>Subject</dt><dd>The requirement</dd></div>
+                  <div><dt>Scale</dt><dd>1:1</dd></div>
+                  <div class="titleblock__rev"><dt>Rev</dt><dd><span data-rev>A</span> · <span data-rev-note>Sketched</span></dd></div>
+                </dl>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ THE STANCE (Approach, part 1) ============ -->
+          <section class="stance" id="approach" aria-labelledby="approach-h" data-stance>
+            <div class="stance__stage wrap" data-stance-stage>
+              <h2 class="stance__line" id="approach-h">
+                <span class="stance__first">AI doesn't replace your experts.</span>
+                <span class="stance__second">
+                  <span class="stance__it" data-it>It</span>
+                  <span class="stance__word" data-word>magnifies</span>
+                  <span class="stance__them" data-them>them.</span>
+                  <span class="stance__base" data-base aria-hidden="true"></span>
+                </span>
+              </h2>
+              <!-- measuring ghost: where the words sit before they grow -->
+              <p class="stance__ghost" aria-hidden="true" data-ghost><span data-ghost-it>It</span> <span data-ghost-word>magnifies</span> <span data-ghost-them>them.</span></p>
+            </div>
+          </section>
+
+          <!-- ============ PRINCIPLES (Approach, part 2) ============ -->
+          <section class="principles" aria-labelledby="principles-h">
+            <div class="wrap">
+              <h2 class="principles__title" id="principles-h">Adoption is teaching a team to steer it, not fear it.</h2>
+              <ul class="principles__list">
+                <li class="principle">
+                  <span class="principle__ref" aria-hidden="true">P1</span>
+                  <h3 class="principle__name">Magnify, don't replace.</h3>
+                  <p class="principle__body">AI is a multiplier for people who know their domain. The expert, not the tool, judges if the output is right.</p>
+                </li>
+                <li class="principle">
+                  <span class="principle__ref" aria-hidden="true">P2</span>
+                  <h3 class="principle__name">Meet people where they are.</h3>
+                  <p class="principle__body">Keep coding by hand if you like. We still use AI for the docs, the gaps we overlooked, the brainstorm before the build.</p>
+                </li>
+                <li class="principle">
+                  <span class="principle__ref" aria-hidden="true">P3</span>
+                  <h3 class="principle__name">Experience is the steering wheel.</h3>
+                  <p class="principle__body">Small tasks, clear intent, challenge its reasoning. That's what keeps AI from hallucinating into your codebase.</p>
+                </li>
+                <li class="principle">
+                  <span class="principle__ref" aria-hidden="true">P4</span>
+                  <h3 class="principle__name">Context is the ceiling.</h3>
+                  <p class="principle__body">AI is only as good as the context it's given. Point it at a messy, undocumented codebase and it struggles like anyone would. Knowing that limit is part of using it well.</p>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ============ TALKS ============ -->
+          <section class="talks" id="talks" aria-labelledby="talks-h">
+            <div class="wrap">
+              <header class="talks__head">
+                <h2 class="talks__title" id="talks-h">Talks &amp; sessions</h2>
+                <p class="talks__lead">On shipping software well, and adopting AI with discipline.</p>
+                <a class="link" href="mailto:jose.gayondato@mandrill.com.my?subject=Speaking%20invite">Invite me to run one</a>
+              </header>
+
+              <article class="feature">
+                <button type="button" class="feature__photo" data-lightbox="/assets/talk-swinburne-stage.webp" aria-label="Enlarge photo: Jose presenting on stage at Swinburne Week 5.0">
+                  <img src="/assets/talk-swinburne-stage.webp" width="1080" height="810" alt="Jose presenting on stage at Swinburne Week 5.0" loading="lazy" decoding="async" />
+                </button>
+                <div class="feature__text">
+                  <h3 class="feature__title">Building AI&#8209;Driven Applications</h3>
+                  <p class="feature__meta">Industry talk · Swinburne Week 5.0, INTI Subang · 2026</p>
+                  <p class="feature__body">On adopting AI with discipline: fundamentals, ethics, and continuous learning. A session alongside Esther Chow.</p>
+                  <a class="link" href="https://www.linkedin.com/feed/update/urn:li:activity:7452552409576542208/" target="_blank" rel="noopener">Read the recap</a>
+                  <div class="feature__thumbs">
+                    <button type="button" class="thumb" data-lightbox="/assets/talk-swinburne-hall.webp" aria-label="Enlarge photo: packed auditorium with the title screen"><img src="/assets/talk-swinburne-hall-thumb.webp" alt="" loading="lazy" decoding="async" /></button>
+                    <button type="button" class="thumb" data-lightbox="/assets/talk-swinburne-audience.webp" aria-label="Enlarge photo: wide view of the audience"><img src="/assets/talk-swinburne-audience-thumb.webp" alt="" loading="lazy" decoding="async" /></button>
+                    <button type="button" class="thumb" data-lightbox="/assets/talk-swinburne-speakers.webp" aria-label="Enlarge photo: speakers and organisers on stage"><img src="/assets/talk-swinburne-speakers-thumb.webp" alt="" loading="lazy" decoding="async" /></button>
+                    <button type="button" class="thumb" data-lightbox="/assets/talk-swinburne-mistakes.webp" aria-label="Enlarge photo: audience watching the mistakes slide"><img src="/assets/talk-swinburne-mistakes-thumb.webp" alt="" loading="lazy" decoding="async" /></button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="entry">
+                <div class="entry__tile" aria-hidden="true"><span>Dashboards,<br /> <em>in minutes.</em></span></div>
+                <p class="entry__meta">Webinar · 2026</p>
+                <h3 class="entry__title">How Finance Teams Build Management Dashboards in Minutes Using AI</h3>
+                <div class="entry__text">
+                  <p class="entry__body">A session for finance and operations teams on using Claude to automate reporting, KPI tracking, and management dashboards without writing code.</p>
+                  <a class="link" href="mailto:jose.gayondato@mandrill.com.my?subject=Finance%20dashboards%20session">Ask for this session</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ============ CLOSE ============ -->
+          <section class="close" id="connect" aria-labelledby="connect-h">
+            <div class="wrap close__inner">
+              <h2 class="close__title" id="connect-h">Your experts, <em>magnified.</em></h2>
+              <p class="close__lead">I post what I learn leading AI adoption: what works, and where it goes confidently wrong.</p>
+              <div class="close__actions">
+                <a class="btn btn--signal" href="https://www.linkedin.com/in/jose-j-g-17100774/" target="_blank" rel="noopener"><span class="btn__label">Follow on LinkedIn</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+                <a class="link link--paper" href="https://github.com/onitsujj" target="_blank" rel="noopener">GitHub</a>
+                <a class="link link--paper" href="mailto:jose.gayondato@mandrill.com.my">Email</a>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="colophon">
+          <div class="wrap">
+          <dl class="colophon__block">
+            <div><dt>Sheet</dt><dd>Jose Gayondato, profile</dd></div>
+            <div><dt>Set in</dt><dd>Instrument Serif, Inter Tight &amp; JetBrains Mono</dd></div>
+            <div><dt>Issued</dt><dd>© 2026</dd></div>
+            <div><dt>Return</dt><dd><a class="link" href="#top">Back to top</a></dd></div>
+          </dl>
+          </div>
+        </footer>
       </div>
     </div>
-    <!-- /smooth-content /smooth-wrapper -->
+
+    <dialog class="lightbox" data-lightbox-dialog aria-label="Photo">
+      <form method="dialog"><button class="lightbox__close" aria-label="Close photo">Close</button></form>
+    </dialog>
 
     <!-- structured data -->
     <script type="application/ld+json">

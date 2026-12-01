@@ -21,3 +21,7 @@ CustomEase.create("jg", "M0,0 C0.16,0.84 0.3,1.06 1,1");
 
 export const SIGNATURE_EASE = "jg";
 export const PROGRESS_EASE = "progress";
+
+// The cover entrance: the one authored focal entrance (animate.md: 500–800 ms
+// for a focal arrival; the headline lines take the top of that range).
+export const ENTRANCE = { lines: 0.8, linesStagger: 0.08, rest: 0.6, restStagger: 0.06, overlap: "-=0.45" };

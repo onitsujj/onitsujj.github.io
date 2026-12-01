@@ -1,5 +1,5 @@
 import profileUrl from "../../assets/profile.jpg?url";
-import strapUrl from "../../assets/logo-band.png?url";
+import strapUrl from "../../assets/logo-band-ink.png?url";
 import logoMarkUrl from "../../assets/logo-mark.png?url";
 import { LANYARD_MOUNT, HERO } from "../dom.js";
 
@@ -63,9 +63,9 @@ export function initLanyard({ onReady } = {}) {
           image: profileUrl,
           strapImage: strapUrl,
           backLogo: logoMarkUrl,
-          cardColor: "#1a1a1e",
+          cardColor: "#15130f",
           clipColor: "#8a8a82",
-          strapColor: "#1cbdd4",
+          strapColor: "#15130f",
           onReady: () => {
             if (hero) hero.classList.add("is-3d");
             onReady && onReady();

@@ -1,35 +1,232 @@
-// Fonts load from css/main.css (so they apply with JS off), not from here.
-import { initNav } from "./nav.js";
+// Editorial × Spec — page wiring.
+// Motion: one cover entrance, then two authored moments, each in its own
+// section: the spec sheet resolving (About) and the word that grows (Approach).
+// Reduced motion and phones get the resolved, final states as stills.
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { SplitText } from "gsap/SplitText";
+import { SIGNATURE_EASE, ENTRANCE } from "./animations/motion-tokens.js";
 import { canUse3D, initLanyard } from "./lanyard/index.js";
-import { initMotion } from "./animations/motion.js";
 
-initNav();
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
-// Respect reduced motion: skip the perpetual 3D physics sim entirely and keep
-// the static badge (the UX-audit guidance for vestibular-sensitive users).
-const reduceMotion =
-  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Live 3D lanyard lazy-loads + mounts over the static badge on capable
-// browsers. Resolves true once the badge is on screen, false otherwise — the
-// load choreography awaits this to fade the right badge in. Mounting it costs
-// enough GPU work to hold back the hero copy's first paint (~1.2s of LCP), so
-// it starts once the hero cascade has played, or after 3s if motion never runs.
-let resolveHeroShown;
-const heroShown = new Promise((resolve) => {
-  resolveHeroShown = resolve;
+// ---- 3D press pass: mounts once the cover has entered (it costs ~1s of GPU
+// work that would otherwise hold back the headline's first paint) ----------
+let resolveCoverShown;
+const coverShown = new Promise((resolve) => {
+  resolveCoverShown = resolve;
   setTimeout(resolve, 3000);
 });
-const lanyardReady =
-  !reduceMotion && canUse3D() ? heroShown.then(() => initLanyard({})) : Promise.resolve(false);
+if (!reduceMotion && canUse3D()) coverShown.then(() => initLanyard({}));
 
-initMotion({ lanyardReady, onHeroShown: resolveHeroShown });
+initLightbox();
+initMast();
 
-// Talks photo strip: Flip lightbox, stagger reveal, glide nav, draggable strip.
-// Its GSAP plugins (Flip/Draggable/Inertia, ~24KB gzip) lazy-load off the
-// critical path — the strip sits far below the fold and is only needed once a
-// thumbnail is clicked or dragged. Reduced-motion decided once at load.
-const loadGallery = () =>
-  import("./animations/gallery.js").then((m) => m.initGallery({ reduced: reduceMotion }));
-if ("requestIdleCallback" in window) requestIdleCallback(loadGallery);
-else setTimeout(loadGallery, 1200);
+const mm = gsap.matchMedia();
+mm.add(
+  {
+    motion: "(prefers-reduced-motion: no-preference)",
+    desktop: "(min-width: 721px)",
+  },
+  (ctx) => {
+    const { motion, desktop } = ctx.conditions;
+    if (!motion) {
+      showAll();
+      resolveCoverShown();
+      return;
+    }
+    window.__cancelRevealFallback && window.__cancelRevealFallback();
+
+    const smoother = ScrollSmoother.create({
+      wrapper: "#smooth-wrapper",
+      content: "#smooth-content",
+      smooth: 0.9,
+      smoothTouch: false,
+    });
+    document.documentElement.style.scrollBehavior = "auto";
+    const onAnchor = (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute("href").length < 2) return;
+      const el = document.querySelector(a.getAttribute("href"));
+      if (!el) return;
+      e.preventDefault();
+      smoother.scrollTo(el, true, "top top");
+    };
+    document.addEventListener("click", onAnchor);
+
+    coverEntrance();
+    if (desktop) {
+      specScrub();
+      stanceScrub();
+    } else {
+      showSpecResolved();
+    }
+
+    return () => {
+      document.removeEventListener("click", onAnchor);
+      document.documentElement.style.scrollBehavior = "";
+    };
+  }
+);
+
+// ---------------------------------------------------------------------------
+function showAll() {
+  window.__cancelRevealFallback && window.__cancelRevealFallback();
+  gsap.set("[data-enter], [data-enter-lines]", { opacity: 1 });
+  showSpecResolved();
+}
+
+function showSpecResolved() {
+  const spec = document.querySelector("[data-spec]");
+  if (!spec) return;
+  spec.style.setProperty("--p", 1);
+  spec.querySelectorAll("[data-req]").forEach((r) => r.style.setProperty("--t", 1));
+  setRev(spec, 1);
+}
+
+function coverEntrance() {
+  const title = document.querySelector("[data-enter-lines]");
+  const rest = gsap.utils.toArray("[data-enter]");
+  const tl = gsap.timeline({ defaults: { ease: SIGNATURE_EASE }, onComplete: resolveCoverShown });
+  document.fonts.ready.then(() => {
+    const split = SplitText.create(title, { type: "lines", mask: "lines", linesClass: "cover__line" });
+    gsap.set(title, { opacity: 1 });
+    tl.from(split.lines, { yPercent: 105, duration: ENTRANCE.lines, stagger: ENTRANCE.linesStagger })
+      .fromTo(rest, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: ENTRANCE.rest, stagger: ENTRANCE.restStagger, clearProps: "transform" }, ENTRANCE.overlap);
+  });
+}
+
+// About: the sketch resolves into a dimensioned drawing; each vague
+// requirement is struck through and pinned down to its fact.
+function specScrub() {
+  const spec = document.querySelector("[data-spec]");
+  const stage = spec?.querySelector("[data-spec-stage]");
+  if (!spec || !stage) return;
+  const reqs = gsap.utils.toArray(spec.querySelectorAll("[data-req]"));
+  const ease = gsap.parseEase("power1.inOut");
+  const apply = (raw) => {
+    const p = ease(raw);
+    spec.style.setProperty("--p", p.toFixed(4));
+    reqs.forEach((r, i) => {
+      const t = gsap.utils.clamp(0, 1, (raw - 0.08 - i * 0.2) / 0.22);
+      r.style.setProperty("--t", t.toFixed(4));
+    });
+    setRev(spec, raw);
+  };
+  apply(0);
+  ScrollTrigger.create({
+    trigger: stage,
+    start: "top top",
+    end: "+=160%",
+    pin: true,
+    scrub: 0.6,
+    onUpdate: (self) => apply(self.progress),
+  });
+}
+
+function setRev(spec, p) {
+  const rev = spec.querySelector("[data-rev]");
+  const note = spec.querySelector("[data-rev-note]");
+  if (!rev || !note) return;
+  const [r, n] = p < 0.3 ? ["A", "Sketched"] : p < 0.92 ? ["B", "Dimensioned"] : ["C", "Issued"];
+  if (rev.textContent !== r) {
+    rev.textContent = r;
+    note.textContent = n;
+  }
+}
+
+// Approach: "It magnifies them." The word starts at the size of the sentence
+// and grows to the full measure, the thing it names. FLIP between the inline
+// ghost line and the final composition, scrubbed by scroll.
+function stanceScrub() {
+  const stage = document.querySelector("[data-stance-stage]");
+  if (!stage) return;
+  const word = stage.querySelector("[data-word]");
+  const them = stage.querySelector("[data-them]");
+  const it = stage.querySelector("[data-it]");
+  const ghost = stage.querySelector("[data-ghost]");
+  const gWord = ghost.querySelector("[data-ghost-word]");
+  const gThem = ghost.querySelector("[data-ghost-them]");
+
+  // where the word and "them." sit in the ghost line, relative to their final boxes
+  const measure = () => {
+    gsap.set([word, them], { clearProps: "transform" });
+    const s = stage.getBoundingClientRect();
+    const itR = it.getBoundingClientRect();
+    ghost.style.left = `${itR.left - s.left}px`;
+    ghost.style.top = `${itR.top - s.top}px`;
+    const w = word.getBoundingClientRect();
+    const gw = gWord.getBoundingClientRect();
+    const t = them.getBoundingClientRect();
+    const gt = gThem.getBoundingClientRect();
+    // width carries the size; the word scales about its own baseline, which
+    // the ghost line shares ("It" never moves), so only x changes
+    const scale = gw.width / w.width;
+    const baseY = stage.querySelector("[data-base]").getBoundingClientRect().top;
+    word.style.transformOrigin = `0 ${baseY - w.top}px`;
+    return {
+      word: { x: gw.left - w.left, y: 0, scale },
+      them: { x: gt.left - t.left, y: gt.top - t.top },
+    };
+  };
+
+  document.fonts.ready.then(() => {
+    let m = measure();
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: stage,
+        start: "top top",
+        end: "+=140%",
+        pin: true,
+        scrub: 0.7,
+        invalidateOnRefresh: true,
+        onRefreshInit: () => (m = measure()),
+      },
+      defaults: { ease: "power2.inOut" },
+    });
+    tl.fromTo(word, { x: () => m.word.x, y: () => m.word.y, scale: () => m.word.scale }, { x: 0, y: 0, scale: 1, duration: 1 }, 0.12)
+      .fromTo(them, { x: () => m.them.x, y: () => m.them.y }, { x: 0, y: 0, duration: 1 }, 0.12)
+      .to({}, { duration: 0.25 }); // hold the full word before the pin releases
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Masthead: hairline once off the cover; inverts over the ink spreads.
+function initMast() {
+  const mast = document.querySelector("[data-mast]");
+  if (!mast) return;
+  const darks = [...document.querySelectorAll(".stance, .principles, .close, .colophon")];
+  const probe = () => {
+    const y = mast.offsetHeight / 2;
+    const over = darks.some((d) => {
+      const r = d.getBoundingClientRect();
+      return r.top <= y && r.bottom > y;
+    });
+    mast.classList.toggle("is-dark", over);
+    mast.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+  gsap.ticker.add(probe);
+}
+
+// Talks photos open in a native <dialog>.
+function initLightbox() {
+  const dialog = document.querySelector("[data-lightbox-dialog]");
+  if (!dialog) return;
+  // the <img> is added by script and gets its src on open, so the markup never ships an empty src
+  const img = document.createElement("img");
+  img.className = "lightbox__img";
+  dialog.append(img);
+  document.querySelectorAll("[data-lightbox]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      img.src = btn.dataset.lightbox;
+      img.alt = btn.getAttribute("aria-label").replace(/^Enlarge photo: /, "");
+      dialog.showModal();
+    });
+  });
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+}
