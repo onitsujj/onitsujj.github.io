@@ -400,14 +400,14 @@ button { font: inherit; color: inherit; }
 .js [data-enter], .js [data-enter-lines] { opacity: 0; }
 .reveal-fallback [data-enter], .reveal-fallback [data-enter-lines] { opacity: 1 !important; }
 
-/* ---------- tablet + phone ---------- */
-@media (max-width: 1200px) {
 /* ---------- 404 ---------- */
 .lost { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--mast-h) + var(--s-6)) var(--s-8); }
 .lost__ref { font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
 .lost__title { margin-top: var(--s-4); font-family: var(--serif); font-weight: 400; font-size: var(--fs-display); line-height: 0.95; letter-spacing: -0.02em; max-width: 14ch; text-wrap: balance; }
 .lost__back { display: inline-block; margin-top: var(--s-6); font-size: var(--fs-ui); }
 
+/* ---------- tablet + phone ---------- */
+@media (max-width: 1200px) {
   #lanyard-mount { width: 145%; }
   .cover__byline { max-width: 22rem; }
 }
@@ -437,8 +437,12 @@ button { font: inherit; color: inherit; }
   .titleblock > div { border-bottom: 1px solid var(--rule); }
   .sheet::before, .sheet__zones { display: none; }
 }
+/* phones: the section links drop to a second masthead row as mono sheet labels */
 @media (max-width: 640px) {
-  .mast__links { display: none; }
+  :root { --mast-h: 104px; }
+  .mast__inner { flex-wrap: wrap; align-content: center; row-gap: var(--s-2); }
+  .mast__links { order: 3; width: 100%; justify-content: space-between; gap: var(--s-3); font-family: var(--mono); font-size: var(--fs-label); letter-spacing: 0.06em; text-transform: uppercase; }
+  .mast__links .link { display: inline-flex; align-items: center; min-height: 24px; }
 }
 /* a 44px touch target for the masthead follow on touch screens and phones */
 @media (max-width: 720px), (pointer: coarse) {
