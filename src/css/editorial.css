@@ -389,7 +389,8 @@ button { font: inherit; color: inherit; }
 .lightbox__img[hidden] { display: none; }
 .lightbox__error { padding: var(--s-6); max-width: 32ch; background: var(--ink); color: var(--on-ink); border-radius: var(--radius-sm); }
 .lightbox__error[hidden] { display: none; }
-.lightbox__close { position: absolute; top: -44px; right: 0; min-height: 36px; padding: 0 var(--s-3); border: 1px solid var(--rule-ink); background: none; color: var(--on-ink); font-size: var(--fs-small); cursor: pointer; border-radius: var(--radius-sm); }
+/* sits on the photo's corner, inside the dialog, clear of the masthead band */
+.lightbox__close { position: absolute; z-index: 1; top: var(--s-3); right: var(--s-3); min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--rule-ink); background: var(--ink); color: var(--on-ink); font-size: var(--fs-small); cursor: pointer; border-radius: var(--radius-sm); }
 
 /* ---------- motion states ---------- */
 .js [data-enter], .js [data-enter-lines] { opacity: 0; }
@@ -413,6 +414,8 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 1080px) {
   .spec__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-7); }
+  /* the edge is too narrow here for the zone refs to sit outside the frame */
+  .sheet__zones { display: none; }
   .principle { gap: var(--s-3) var(--s-7); }
 }
 /* up to 900px the sheet stacks (copy, then drawing) and shows its issued
