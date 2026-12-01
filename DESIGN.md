@@ -68,7 +68,7 @@ as decoration.
   On ink use `signal-on-ink`. No violet, no gradients, no glows.
 - **Type.** Instrument Serif for display and headings (roman; italic for the accent word and
   principle names). Inter Tight for body and UI. JetBrains Mono only for sheet labels, refs and
-  dimensions. No eyebrows above headings.
+  dimensions, and the phone section links in the masthead. No eyebrows above headings.
 - **One main action.** Every filled button goes to LinkedIn (`btn--signal`, `btn--ink` in the
   masthead). Everything else is a text link with the drawn underline. One exception: the
   lightbox Close takes an ink fill, because it sits on a photo and must read on any image; it
