@@ -179,8 +179,8 @@ button { font: inherit; color: inherit; }
 .cover__byline .link { color: var(--ink); }
 .cover__byline .link:hover { color: var(--signal); }
 .link--quiet { font-size: var(--fs-ui); }
-.cover__actions .link, .close__actions .link, .feature__text > .link, .entry__text .link, .talks__head .link { position: relative; }
-.cover__actions .link::before, .close__actions .link::before, .feature__text > .link::before, .entry__text .link::before, .talks__head .link::before { content: ""; position: absolute; inset: -12px -6px; }
+.cover__actions .link, .close__actions .link, .feature__text > .link, .entry__text .link, .talks__head .link, .cover__byline .link, .colophon .link { position: relative; }
+.cover__actions .link::before, .close__actions .link::before, .feature__text > .link::before, .entry__text .link::before, .talks__head .link::before, .cover__byline .link::before, .colophon .link::before { content: ""; position: absolute; inset: -12px -6px; }
 
 /* static press pass: crawlers, no-JS, phones; hidden once the 3D pass mounts */
 .cover__pass {
