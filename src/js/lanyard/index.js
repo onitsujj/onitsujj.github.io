@@ -71,7 +71,7 @@ export function initLanyard({ onReady } = {}) {
             onReady && onReady();
             resolve(true);
           },
-          // the badge does its intro turn first; only then reveal the drag hint
+          // the drag hint shows on is-3d (CSS); is-live marks the intro turn's end
           onSpinDone: () => {
             if (hero) hero.classList.add("is-live");
           },

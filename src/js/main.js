@@ -25,6 +25,11 @@ if (!reduceMotion && canUse3D()) coverShown.then(() => initLanyard({}));
 initLightbox();
 initMast();
 
+// The cover entrance plays once per page load: a breakpoint crossing re-runs
+// the matchMedia callback, and the cover must not hide and re-enter on a resize.
+// (Declared before mm.add, which calls coverEntrance synchronously.)
+let coverEntered = false;
+
 const mm = gsap.matchMedia();
 mm.add(
   {
@@ -38,14 +43,15 @@ mm.add(
       resolveCoverShown();
       return;
     }
-    window.__cancelRevealFallback && window.__cancelRevealFallback();
-
     const smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
       smooth: 0.9,
       smoothTouch: false,
     });
+    // only now does the motion layer own the reveals: if setup above threw,
+    // the head script's failsafe still uncovers the page
+    window.__cancelRevealFallback && window.__cancelRevealFallback();
     document.documentElement.style.scrollBehavior = "auto";
     const onAnchor = (e) => {
       const a = e.target.closest('a[href^="#"]');
@@ -60,7 +66,7 @@ mm.add(
     coverEntrance();
     if (desktop) {
       specScrub();
-      stanceScrub();
+      stanceScrub(ctx);
     } else {
       showSpecResolved();
     }
@@ -88,10 +94,14 @@ function showSpecResolved() {
 }
 
 function coverEntrance() {
+  if (coverEntered) return;
+  coverEntered = true;
   const title = document.querySelector("[data-enter-lines]");
   const rest = gsap.utils.toArray("[data-enter]");
-  const tl = gsap.timeline({ defaults: { ease: SIGNATURE_EASE }, onComplete: resolveCoverShown });
   document.fonts.ready.then(() => {
+    // built only once its tweens exist: an empty timeline completes on its
+    // first tick, which would mount the 3D pass before the headline lands
+    const tl = gsap.timeline({ defaults: { ease: SIGNATURE_EASE }, onComplete: resolveCoverShown });
     const split = SplitText.create(title, { type: "lines", mask: "lines", linesClass: "cover__line" });
     gsap.set(title, { opacity: 1 });
     tl.from(split.lines, { yPercent: 105, duration: ENTRANCE.lines, stagger: ENTRANCE.linesStagger })
@@ -141,7 +151,7 @@ function setRev(spec, p) {
 // Approach: "It magnifies them." The word starts at the size of the sentence
 // and grows to the full measure, the thing it names. FLIP between the inline
 // ghost line and the final composition, scrubbed by scroll.
-function stanceScrub() {
+function stanceScrub(ctx) {
   const stage = document.querySelector("[data-stance-stage]");
   if (!stage) return;
   const word = stage.querySelector("[data-word]");
@@ -173,7 +183,9 @@ function stanceScrub() {
     };
   };
 
-  document.fonts.ready.then(() => {
+  // ctx.add keeps this async-built pin inside the matchMedia context, so
+  // leaving the desktop query reverts it instead of leaving a dead pin
+  document.fonts.ready.then(() => ctx.add(() => {
     let m = measure();
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -190,7 +202,7 @@ function stanceScrub() {
     tl.fromTo(word, { x: () => m.word.x, y: () => m.word.y, scale: () => m.word.scale }, { x: 0, y: 0, scale: 1, duration: 1 }, 0.12)
       .fromTo(them, { x: () => m.them.x, y: () => m.them.y }, { x: 0, y: 0, duration: 1 }, 0.12)
       .to({}, { duration: 0.25 }); // hold the full word before the pin releases
-  });
+  }));
 }
 
 // ---------------------------------------------------------------------------
@@ -218,9 +230,22 @@ function initLightbox() {
   // the <img> is added by script and gets its src on open, so the markup never ships an empty src
   const img = document.createElement("img");
   img.className = "lightbox__img";
-  dialog.append(img);
+  // the photo fades in once decoded instead of popping in after the dialog
+  img.addEventListener("load", () => img.classList.add("is-loaded"));
+  const error = document.createElement("p");
+  error.className = "lightbox__error";
+  error.hidden = true;
+  img.addEventListener("error", () => {
+    img.hidden = true;
+    error.textContent = `This photo didn't load (${img.getAttribute("src")}). Close it and try again, or check your connection.`;
+    error.hidden = false;
+  });
+  dialog.append(img, error);
   document.querySelectorAll("[data-lightbox]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      img.classList.remove("is-loaded");
+      img.hidden = false;
+      error.hidden = true;
       img.src = btn.dataset.lightbox;
       img.alt = btn.getAttribute("aria-label").replace(/^Enlarge photo: /, "");
       dialog.showModal();
