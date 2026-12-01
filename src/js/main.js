@@ -60,6 +60,11 @@ mm.add(
       resolveCoverShown();
       return;
     }
+    // CSS smooth scroll must be off before the smoother exists: ScrollTrigger
+    // records it when it first sees the scroller and puts it back after every
+    // refresh, which turns ScrollSmoother's instant jumps (its keyboard-focus
+    // centring) into a long native glide that leaves focus off screen.
+    document.documentElement.style.scrollBehavior = "auto";
     const smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
@@ -69,7 +74,6 @@ mm.add(
     // only now does the motion layer own the reveals: if setup above threw,
     // the head script's failsafe still uncovers the page
     window.__cancelRevealFallback && window.__cancelRevealFallback();
-    document.documentElement.style.scrollBehavior = "auto";
     const onAnchor = (e) => {
       const a = e.target.closest('a[href^="#"]');
       if (!a || a.getAttribute("href").length < 2) return;
