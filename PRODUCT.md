@@ -29,7 +29,7 @@ Success: the visitor follows Jose on LinkedIn. GitHub and email are secondary ro
 ## Operating Context
 
 - Open question: where visitors arrive from, and what share use mobile. Not confirmed; do not assume.
-- Sections today: hero, About, Approach (four principles), Talks & workshops, Connect.
+- Sections today: hero, About, How I work (the stance and four principles), Talks & workshops, Connect.
 - Hosted on GitHub Pages at https://onitsujj.github.io/.
 
 ## Capabilities and Constraints

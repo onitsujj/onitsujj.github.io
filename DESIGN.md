@@ -70,7 +70,9 @@ as decoration.
   principle names). Inter Tight for body and UI. JetBrains Mono only for sheet labels, refs and
   dimensions. No eyebrows above headings.
 - **One main action.** Every filled button goes to LinkedIn (`btn--signal`, `btn--ink` in the
-  masthead). Everything else is a text link with the drawn underline.
+  masthead). Everything else is a text link with the drawn underline. One exception: the
+  lightbox Close takes an ink fill, because it sits on a photo and must read on any image; it
+  is a dialog control, not an action.
 - **The press pass.** The live 3D lanyard badge (ink card, vermilion strap) is the cover's only
   image on desktop; phones, reduced motion and no-WebGL get the static card.
 - **Motion.** One cover entrance (headline lines rise from a mask), then two authored moments,
